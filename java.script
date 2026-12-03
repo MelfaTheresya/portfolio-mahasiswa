@@ -1,0 +1,349 @@
+// ==================================
+// 1. DAFTAR MENU KOPI
+// ==================================
+
+const daftarProduk = [
+    {
+        id: 1,
+        nama: "Es Kopi Susu",
+        harga: 18000,
+        gambar: "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=600",
+        kategori: "Kopi"
+    },
+    {
+        id: 2,
+        nama: "Americano",
+        harga: 15000,
+        gambar: "https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=600",
+        kategori: "Kopi"
+    },
+    {
+        id: 3,
+        nama: "Cappuccino",
+        harga: 20000,
+        gambar: "https://images.unsplash.com/photo-1534778101976-62847782c213?w=600",
+        kategori: "Kopi"
+    },
+    {
+        id: 4,
+        nama: "Cafe Latte",
+        harga: 20000,
+        gambar: "https://images.unsplash.com/photo-1570968915860-54d5c301fa9f?w=600",
+        kategori: "Kopi"
+    },
+    {
+        id: 5,
+        nama: "Matcha Latte",
+        harga: 22000,
+        gambar: "https://images.unsplash.com/photo-1515823064-d6e0c04616a7?w=600",
+        kategori: "Non-Kopi"
+    },
+    {
+        id: 6,
+        nama: "Cokelat Dingin",
+        harga: 18000,
+        gambar: "https://images.unsplash.com/photo-1542990253-0b8be4b4a4a7?w=600",
+        kategori: "Non-Kopi"
+    }
+];
+
+// ==================================
+// 2. KERANJANG BELANJA
+// ==================================
+
+let keranjang = [];
+
+// Mengubah angka menjadi format Rupiah
+function formatRupiah(angka) {
+    return "Rp" + angka.toLocaleString("id-ID");
+}
+
+// ==================================
+// 3. MENAMPILKAN DAFTAR MENU
+// ==================================
+
+function tampilkanMenu(data = daftarProduk) {
+
+    const tempatMenu = document.getElementById("daftarMenu");
+
+    tempatMenu.innerHTML = "";
+
+    if (data.length === 0) {
+        tempatMenu.innerHTML = "<p>Menu tidak ditemukan.</p>";
+        return;
+    }
+
+    data.forEach(produk => {
+
+        tempatMenu.innerHTML += `
+            <div class="kartu-menu">
+
+                <img src="${produk.gambar}" alt="${produk.nama}">
+
+                <h3>${produk.nama}</h3>
+
+                <p>${produk.kategori}</p>
+
+                <p><b>${formatRupiah(produk.harga)}</b></p>
+
+                <button class="tombol"
+                    onclick="tambahKeranjang(${produk.id})">
+                    Tambah ke Keranjang
+                </button>
+
+            </div>
+        `;
+
+    });
+}
+
+// ==================================
+// 4. FITUR PENCARIAN MENU
+// ==================================
+
+function cariProduk() {
+
+    const kataKunci = document
+        .getElementById("cariMenu")
+        .value.toLowerCase();
+
+    const hasil = daftarProduk.filter(produk =>
+        produk.nama.toLowerCase().includes(kataKunci)
+    );
+
+    tampilkanMenu(hasil);
+}
+
+// ==================================
+// 5. MENAMBAHKAN PRODUK
+// ==================================
+
+function tambahKeranjang(id) {
+
+    const produk = daftarProduk.find(item => item.id === id);
+
+    const barang = keranjang.find(item => item.id === id);
+
+    if (barang) {
+        barang.jumlah++;
+    } else {
+        keranjang.push({
+            ...produk,
+            jumlah: 1
+        });
+    }
+
+    tampilkanKeranjang();
+
+    alert(produk.nama + " berhasil ditambahkan!");
+}
+
+// ==================================
+// 6. MENGATUR JUMLAH PESANAN
+// ==================================
+
+function ubahJumlah(id, perubahan) {
+
+    const barang = keranjang.find(item => item.id === id);
+
+    if (!barang) return;
+
+    barang.jumlah += perubahan;
+
+    if (barang.jumlah <= 0) {
+        keranjang = keranjang.filter(item => item.id !== id);
+    }
+
+    tampilkanKeranjang();
+}
+
+// ==================================
+// 7. MENAMPILKAN KERANJANG
+// ==================================
+
+function tampilkanKeranjang() {
+
+    const tempatKeranjang =
+        document.getElementById("isiKeranjang");
+
+    let total = 0;
+    let jumlah = 0;
+
+    tempatKeranjang.innerHTML = "";
+
+    if (keranjang.length === 0) {
+        tempatKeranjang.innerHTML =
+            "<p>Keranjang masih kosong.</p>";
+    }
+
+    keranjang.forEach(item => {
+
+        let subtotal = item.harga * item.jumlah;
+
+        total += subtotal;
+        jumlah += item.jumlah;
+
+        tempatKeranjang.innerHTML += `
+            <div class="item-keranjang">
+
+                <div>
+                    <b>${item.nama}</b>
+                    <p>${formatRupiah(item.harga)}</p>
+                    <p>Jumlah: ${item.jumlah}</p>
+                </div>
+
+                <div>
+                    <button onclick="ubahJumlah(${item.id}, 1)">+</button>
+
+                    <button onclick="ubahJumlah(${item.id}, -1)">-</button>
+
+                    <p>${formatRupiah(subtotal)}</p>
+                </div>
+
+            </div>
+        `;
+
+    });
+
+    document.getElementById("jumlahKeranjang").innerText = jumlah;
+
+    document.getElementById("totalHarga").innerText =
+        formatRupiah(total);
+}
+
+// ==================================
+// 8. MEMBUKA KERANJANG
+// ==================================
+
+function bukaKeranjang() {
+
+    tampilkanKeranjang();
+
+    document.getElementById("jendelaKeranjang")
+        .style.display = "flex";
+}
+
+// ==================================
+// 9. MENUTUP KERANJANG
+// ==================================
+
+function tutupKeranjang() {
+
+    document.getElementById("jendelaKeranjang")
+        .style.display = "none";
+}
+
+// ==================================
+// 10. MEMBUKA FORM PESANAN
+// ==================================
+
+function bukaFormPesanan() {
+
+    if (keranjang.length === 0) {
+
+        alert("Silakan pilih menu kopi terlebih dahulu!");
+
+        return;
+    }
+
+    tutupKeranjang();
+
+    document.getElementById("jendelaPesanan")
+        .style.display = "flex";
+}
+
+// ==================================
+// 11. MENUTUP FORM PESANAN
+// ==================================
+
+function tutupFormPesanan() {
+
+    document.getElementById("jendelaPesanan")
+        .style.display = "none";
+}
+
+// ==================================
+// 12. MENGIRIM PESANAN KE WHATSAPP
+// ==================================
+
+document.getElementById("formPesanan")
+    .addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    if (keranjang.length === 0) {
+        alert("Keranjang masih kosong!");
+        tutupFormPesanan();
+        return;
+    }
+
+    const nama = document.getElementById("nama").value.trim();
+
+    const nomorHP = document.getElementById("nomorHP").value.trim();
+
+    const alamat = document.getElementById("alamat").value.trim();
+
+    const pembayaran =
+        document.getElementById("pembayaran").value;
+
+    let total = 0;
+    let daftarPesanan = "";
+
+    keranjang.forEach(item => {
+
+        const subtotal = item.harga * item.jumlah;
+
+        total += subtotal;
+
+        daftarPesanan +=
+            `\n${item.nama} x ${item.jumlah}` +
+            ` = ${formatRupiah(subtotal)}`;
+
+    });
+
+    const pesan =
+        `HALO KOPI JALAN! Saya ingin memesan kopi.
+
+Nama: ${nama}
+Nomor HP: ${nomorHP}
+Alamat: ${alamat}
+
+DAFTAR PESANAN:
+${daftarPesanan}
+
+Total Pembayaran: ${formatRupiah(total)}
+Metode Pembayaran: ${pembayaran}
+
+Mohon konfirmasi pesanan saya. Terima kasih!`;
+
+    // GANTI DENGAN NOMOR WHATSAPP PENJUAL
+    // Contoh: 6281234567890
+    const nomorPenjual = "6281234567890";
+
+    if (nomorPenjual === "6281234567890") {
+
+        alert(
+            "Ganti nomor WhatsApp contoh di script.js " +
+            "dengan nomor WhatsApp penjual terlebih dahulu."
+        );
+
+        return;
+    }
+
+    const linkWhatsApp =
+        "https://wa.me/" + nomorPenjual +
+        "?text=" + encodeURIComponent(pesan);
+
+    window.open(linkWhatsApp, "_blank");
+
+    tutupFormPesanan();
+
+});
+
+// ==================================
+// 13. MENJALANKAN APLIKASI
+// ==================================
+
+tampilkanMenu();
+
+tampilkanKeranjang();
