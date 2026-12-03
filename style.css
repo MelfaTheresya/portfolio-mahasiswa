@@ -1,0 +1,274 @@
+/* PENGATURAN DASAR */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background-color: #f8f1e8;
+    color: #39251c;
+}
+
+/* HEADER */
+header {
+    background-color: #4b2e22;
+    color: white;
+    padding: 18px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+header h1 {
+    font-size: 25px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 0 10px;
+}
+
+nav a:hover {
+    color: #e6b77b;
+}
+
+header button {
+    background-color: #d69b60;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+/* BERANDA */
+.beranda {
+    min-height: 350px;
+    display: flex;
+    align-items: center;
+    padding: 50px 8%;
+    background:
+        linear-gradient(90deg, #f4e2ca, #f4e2cacc),
+        url("https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=1400")
+        center/cover;
+}
+
+.teks-beranda {
+    max-width: 550px;
+}
+
+.teks-beranda h2 {
+    font-size: 38px;
+    margin-bottom: 15px;
+    color: #4b2e22;
+}
+
+.teks-beranda p {
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+/* TOMBOL */
+.tombol {
+    display: inline-block;
+    background-color: #70452f;
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 6px;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.tombol:hover {
+    background-color: #9a6542;
+}
+
+/* MENU */
+.menu {
+    padding: 55px 7%;
+    text-align: center;
+}
+
+.menu h2,
+.tentang h2 {
+    font-size: 30px;
+    color: #4b2e22;
+    margin-bottom: 10px;
+}
+
+.subjudul {
+    margin-bottom: 20px;
+    color: #806b5e;
+}
+
+#cariMenu {
+    width: 100%;
+    max-width: 400px;
+    padding: 12px;
+    border: 1px solid #c8ad96;
+    border-radius: 7px;
+    margin-bottom: 30px;
+}
+
+/* DAFTAR MENU */
+.daftar-menu {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.kartu-menu {
+    background-color: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px #00000015;
+    padding-bottom: 20px;
+}
+
+.kartu-menu img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+}
+
+.kartu-menu h3 {
+    margin: 15px 5px 8px;
+}
+
+.kartu-menu p {
+    margin: 8px;
+    color: #8a654d;
+}
+
+.kartu-menu button {
+    margin-top: 10px;
+}
+
+/* TENTANG */
+.tentang {
+    background-color: #e8d4bd;
+    padding: 50px 8%;
+    text-align: center;
+}
+
+.tentang p {
+    max-width: 700px;
+    margin: 15px auto 0;
+    line-height: 1.8;
+}
+
+/* JENDELA KERANJANG DAN PESANAN */
+.jendela {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: #0009;
+    z-index: 10;
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+}
+
+.isi-jendela {
+    background: white;
+    width: 100%;
+    max-width: 450px;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 25px;
+    border-radius: 10px;
+}
+
+.tutup {
+    float: right;
+    border: none;
+    background: none;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+.isi-jendela h2 {
+    margin: 15px 0;
+}
+
+.isi-jendela h3 {
+    margin: 20px 0;
+}
+
+.item-keranjang {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px 0;
+    border-bottom: 1px solid #ddd;
+}
+
+.item-keranjang button {
+    padding: 3px 8px;
+    cursor: pointer;
+}
+
+/* FORM */
+form label {
+    display: block;
+    text-align: left;
+    margin-top: 12px;
+    font-weight: bold;
+}
+
+form input,
+form textarea,
+form select {
+    width: 100%;
+    padding: 11px;
+    margin-top: 7px;
+    border: 1px solid #c8ad96;
+    border-radius: 5px;
+}
+
+form .tombol {
+    width: 100%;
+    margin-top: 20px;
+}
+
+/* FOOTER */
+footer {
+    background-color: #4b2e22;
+    color: white;
+    text-align: center;
+    padding: 25px;
+    line-height: 1.8;
+}
+
+/* TAMPILAN HP */
+@media (max-width: 768px) {
+    header {
+        flex-direction: column;
+    }
+
+    nav {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .daftar-menu {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    .teks-beranda h2 {
+        font-size: 29px;
+    }
+}
+
+@media (max-width: 450px) {
+    .daftar-menu {
+        grid-template-columns: 1fr;
+    }
+}
